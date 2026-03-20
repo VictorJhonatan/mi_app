@@ -1,0 +1,18 @@
+# 1. Instalar Reflex
+pip install reflex
+
+# 2. Crear carpeta y entrar
+mkdir mi_app
+cd mi_app
+
+# 3. Inicializar proyecto
+reflex init
+
+# 4. Correr la app
+reflex run
+
+
+
+MODELO: GROP :
+LINK
+https://console.groq.com/keys
