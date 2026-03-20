@@ -1,12 +1,19 @@
 # state.py
-import os
-from dotenv import load_dotenv
-from pathlib import Path
+import os # interactuar con el sistema operativo, usamos para leer variables de entorno con os.environ.get()
+from dotenv import load_dotenv # abre y lee tu archivo .env
+from pathlib import Path # manejar rutas de archivos de forma inteligente
 import reflex as rx
 from groq import Groq
 
 # Carga el .env desde la raíz del proyecto
 load_dotenv(dotenv_path=Path(__file__).parent.parent / ".env")
+
+"""
+1. RUTA DONDE ESTAS PARADO dotenv_path=Path(__file__) = C:/Users/victo/Documents/mi_app/mi_app/state.py
+2. Regresa una ruta antes .parent : C:/Users/victo/Documents/mi_app/mi_app/
+3. Regresa una ruta mas antes .parent : C:/Users/victo/Documents/mi_app/
+4. / ".env" : agrega el archivo al final: C:/Users/victo/Documents/mi_app/.env
+"""
 
 class State(rx.State):
 
@@ -19,6 +26,13 @@ class State(rx.State):
     @rx.event #define evento
     async def answer(self): 
         client = Groq(api_key=os.environ.get("GROQ_API_KEY")) #Es como "abrir una conexión" con el servicio de IA
+
+        """
+        Resumen visual
+        .env  →  load_dotenv()  →  os.environ  →  os.environ.get()  →  Groq(api_key=...)
+        📄            📖              🧠                🔍                   🤖
+        archivo      lo lee        lo guarda         lo busca            lo usa
+        """
 
         answer = "" #se acumula mis respuestas
         self.chat_history.append((self.question, answer))
